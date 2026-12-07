@@ -6,6 +6,8 @@
  * to read the sensor and redraw. Reading right after a wake also keeps the
  * board's own warmth (the sensor sits next to the ESP32) out of the reading.
  *
+ * The bottom 50 px stay free: the OS draws a lock there while the screen sleeps.
+ *
  * Input: Action or a tap reads the sensor again.
  */
 #include <stddef.h>
@@ -148,7 +150,7 @@ static void thermo_draw(void) {
 
   /* today's range */
   if (g_range.day && l && g_range.day == l / 86400u) {
-    sui_fill(24, h - 96, w - 48, 1, 1);
+    sui_fill(24, h - 118, w - 48, 1, 1);
     b[0] = 0;
     sui_cat(b, sizeof b, S_TODAY);
     sui_cat(b, sizeof b, ": ");
@@ -160,7 +162,7 @@ static void thermo_draw(void) {
     sui_cat(b, sizeof b, " - ");
     sui_cat_int(b, sizeof b, th_whole(g_range.hmax));
     sui_cat(b, sizeof b, " %");
-    sui_text_centered(STICKY_FONT_NORMAL, w / 2, h - 70, b, 0);
+    sui_text_centered(STICKY_FONT_NORMAL, w / 2, h - 96, b, 0);
   }
 }
 
