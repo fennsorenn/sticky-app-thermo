@@ -16,6 +16,7 @@
 
 #include "strings.h"
 #include "thermo_core.h"
+#include "icon.h"
 
 static const sticky_api_t* g_api;
 static th_range_t g_range;
@@ -199,6 +200,7 @@ static const sticky_app_t g_app = {
     .on_resume = thermo_resume,
     .on_event = thermo_event,
     .on_draw = thermo_draw,
+    .icon = kIcon,
 };
 
 STICKY_APP_ENTRY {
